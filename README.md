@@ -14,8 +14,7 @@ Abrir `index.html` en el navegador, o en VS Code con la extensión Live Server. 
 
 ## Contacto
 - Email: kookyrocks@gmail.com. Instagram: instagram.com/kooshkothari. LinkedIn: linkedin.com/in/koosh-kothari.
-- El formulario envía por FormSubmit (`https://formsubmit.co/ajax/kookyrocks@gmail.com`). La primera vez que alguien lo use desde el dominio real, FormSubmit manda un email de activación a esa cuenta: hay que abrirlo y confirmar. Si el envío falla, la web muestra el mensaje listo para abrir en el correo o copiar.
-- Alternativa más robusta: Formspree, Web3Forms o Netlify Forms (cambiar la URL del `fetch` en `index.html`).
+- El formulario envía por Web3Forms (`https://api.web3forms.com/submit`) y los mensajes llegan a kookyrocks@gmail.com. La Access Key está en el `fetch` del formulario en `index.html`; es pública y se gestiona en web3forms.com con esa misma cuenta. Si el envío falla, la web muestra el mensaje listo para abrir en el correo o copiar.
 
 ## Pendiente antes de publicar
 - Añadir `<meta name="description">`, imagen Open Graph y favicon.

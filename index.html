@@ -734,10 +734,18 @@
       };
       var ctrl = ('AbortController' in window) ? new AbortController() : null;
       var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 12000);
-      fetch('https://formsubmit.co/ajax/' + mail, {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name: nombre, email: correo, message: mensaje, _subject: DYN[lang].subject, _template: 'table', _captcha: 'false', _honey: document.getElementById('f-web').value }),
+        body: JSON.stringify({
+          access_key: '7f8a29f3-8601-4d7d-a665-4a9381546ed1',
+          name: nombre,
+          email: correo,
+          message: mensaje,
+          subject: DYN[lang].subject,
+          from_name: 'kooshkothari.com',
+          botcheck: document.getElementById('f-web').value
+        }),
         signal: ctrl ? ctrl.signal : undefined
       }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { ok: r.ok, d: d }; }); })
         .then(function(x){
