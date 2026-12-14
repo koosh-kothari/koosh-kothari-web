@@ -120,6 +120,10 @@
 
   /* Services */
   .services-intro{margin-top:24px;font-size:18px;max-width:60ch;}
+  .svc-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:center;}
+  .svc-plate{width:280px;filter:drop-shadow(0 16px 22px rgba(43,39,31,.16));}
+  .svc-plate img{display:block;width:100%;height:auto;animation:svc-spin 40s linear infinite;}
+  @keyframes svc-spin{to{transform:rotate(360deg);}}
   .svc-big{margin-top:44px;background:#EAE1CC;padding:40px 36px 36px;}
   .svc-group{font-size:32px;font-weight:400;letter-spacing:-.02em;line-height:1.15;margin-bottom:28px;}
   .services{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
@@ -204,9 +208,12 @@
   .menu-btn,.cta-bar,.quick{display:none;}
   @media(max-width:1023px){
     .wrap{padding:0 24px;}
+    .svc-plate{width:200px;}
     .services{grid-template-columns:1fr 1fr;}
   }
   @media(max-width:767px){
+    .svc-head{grid-template-columns:1fr;}
+    .svc-plate{display:none;}
     section{padding:64px 0;}
     .bar{flex-wrap:nowrap;gap:10px;padding-top:10px;padding-bottom:10px;min-height:60px;}
     .wordmark{order:1;margin-right:auto;font-size:18px;}
@@ -277,6 +284,7 @@
     html{scroll-behavior:auto;}
     .p-track{animation:none;}
     .plates-toggle{display:none;}
+    .svc-plate img{animation:none;}
     .tile img{transition:none;}
     .service{transition:none;}
     .service:hover{transform:none;}
@@ -397,9 +405,14 @@
 
   <section id="services">
     <div class="wrap">
+      <div class="svc-head">
+        <div>
       <p class="eyebrow" data-i18n="svc.eyebrow">Services</p>
       <h2 data-i18n="svc.h2">Menus and kitchens with a clear identity</h2>
       <p class="services-intro" data-i18n="svc.intro">I work with independent restaurants that want a menu and a kitchen with a clear identity. Every project starts by listening to who you are, who your guests are, and what your produce and team can do best.</p>
+        </div>
+        <div class="svc-plate" aria-hidden="true"><img src="img/dish-7.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+      </div>
 
       <div class="svc-big">
       <h3 class="svc-group" data-i18n="svc.group">Consultancy</h3>
@@ -754,8 +767,10 @@
             restore();
             result.classList.remove('on');
             form.reset();
+            form.hidden = true;
             sent.classList.add('on');
-            sent.focus();
+            sent.focus({ preventScroll: true });
+            sent.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
           } else { fallback(); }
         })
         .catch(function(){ clearTimeout(timer); fallback(); });
