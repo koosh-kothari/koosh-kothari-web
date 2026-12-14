@@ -1,0 +1,17 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Dependencias
+node_modules/
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Credenciales y variables de entorno
+.env
+.env.*

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koosh Kothari · Plate animation ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F6F1E6;--paper-2:#E9E0CB;--ink:#2B271F;--ink-soft:#5A5446;--olive:#59602F;--ochre:#B7822A;--line:rgba(43,39,31,.16);color-scheme:light;}
+  *{box-sizing:border-box;margin:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.55;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px;}
+  header.top{padding:56px 0 36px;border-bottom:1px solid var(--line);}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);}
+  h1{font-size:clamp(38px,6vw,64px);font-weight:300;letter-spacing:-.03em;line-height:1.05;margin-top:14px;}
+  .lead{color:var(--ink-soft);max-width:60ch;margin-top:18px;}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px;}
+  .btn{background:transparent;border:1px solid var(--ink);color:var(--ink);font:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:11px 16px;cursor:pointer;}
+  .btn:hover{background:var(--ink);color:var(--paper);}
+  .btn:focus-visible,.lang button:focus-visible{outline:3px solid var(--olive);outline-offset:2px;}
+  .lang{display:inline-flex;border:1px solid var(--line);}
+  .lang button{background:transparent;border:0;font:inherit;font-size:12px;font-weight:600;letter-spacing:.08em;padding:11px 14px;cursor:pointer;color:var(--ink-soft);}
+  .lang button[aria-pressed="true"]{background:var(--olive);color:var(--paper);}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 32px;padding:56px 0 96px;}
+  .demo h2{font-size:22px;font-weight:500;letter-spacing:-.01em;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;}
+  .demo h2 .n{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--ochre);}
+  .chip{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:var(--olive);padding:3px 8px;}
+  .demo p{color:var(--ink-soft);font-size:15px;margin:8px 0 16px;max-width:46ch;}
+  .demo .best{font-size:13px;color:var(--ink);margin-top:12px;}
+  .demo .best b{font-weight:600;color:var(--olive);}
+  .stage{position:relative;aspect-ratio:1/1;overflow:hidden;background:#EFE7D3;border:1px solid var(--line);container-type:inline-size;}
+  .stage img{display:block;}
+  .paused *,.paused *::before{animation-play-state:paused !important;}
+
+  /* 1 vertical slider */
+  .v-mask{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,.5) 9%,#000 18%,#000 82%,rgba(0,0,0,.5) 91%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,.5) 9%,#000 18%,#000 82%,rgba(0,0,0,.5) 91%,rgba(0,0,0,0) 100%);}
+  .v-track{position:absolute;left:0;top:-64cqw;width:100%;height:532cqw;display:flex;flex-direction:column;animation:vup 16s cubic-bezier(.65,0,.25,1) infinite;}
+  .v-track>div{flex:0 0 calc(100%/7);display:flex;align-items:center;justify-content:center;}
+  .v-track img{width:68cqw;height:68cqw;filter:drop-shadow(0 12px 14px rgba(43,39,31,.2));}
+  @keyframes vup{0%,20%{transform:translateY(0);}25%,45%{transform:translateY(-14.2857%);}50%,70%{transform:translateY(-28.5714%);}75%,95%{transform:translateY(-42.8571%);}100%{transform:translateY(-57.1429%);}}
+
+  /* 2 marquee */
+  .m-row{position:absolute;left:0;width:max-content;display:flex;gap:5cqw;}
+  .m-row img{width:40cqw;height:40cqw;filter:drop-shadow(0 10px 12px rgba(43,39,31,.2));}
+  .m-row.r1{top:8cqw;animation:mleft 26s linear infinite;}
+  .m-row.r2{top:52cqw;animation:mright 32s linear infinite;}
+  @keyframes mleft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @keyframes mright{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+
+  /* 3 orbit */
+  .o-ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 36s linear infinite;}
+  .o-ring::before{content:"";position:absolute;left:-32cqw;top:-32cqw;width:64cqw;height:64cqw;border:1px solid var(--line);border-radius:50%;}
+  .o-arm{position:absolute;left:0;top:0;transform-origin:0 0;transform:rotate(var(--a)) translateY(-32cqw);}
+  .o-hold{transform-origin:0 0;width:0;height:0;transform:rotate(calc(-1*var(--a)));}
+  .o-hold img{position:absolute;left:-14cqw;top:-14cqw;width:28cqw;height:28cqw;animation:spinrev 36s linear infinite;filter:drop-shadow(0 8px 10px rgba(43,39,31,.22));}
+  .o-dot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--ochre);}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes spinrev{to{transform:rotate(-360deg);}}
+
+  /* 4 float + parallax */
+  .f-item{position:absolute;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform;}
+  .f-item img{animation:bob 7s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(43,39,31,.22));}
+  .f-item:nth-child(2) img{animation-duration:9s;animation-delay:-3s;}
+  .f-item:nth-child(3) img{animation-duration:8s;animation-delay:-5s;}
+  .f-item:nth-child(4) img{animation-duration:10s;animation-delay:-1s;}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-3cqw) rotate(3deg);}}
+
+  /* 5 spin swap */
+  .s-plate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:rotate(-80deg) scale(.82);transition:opacity 1s ease,transform 1.2s cubic-bezier(.25,.8,.25,1);}
+  .s-plate.on{opacity:1;transform:rotate(0) scale(1);}
+  .s-plate.out{opacity:0;transform:rotate(80deg) scale(.82);}
+  .s-plate img{width:74cqw;height:74cqw;filter:drop-shadow(0 16px 18px rgba(43,39,31,.22));}
+  .dots{position:absolute;left:0;right:0;bottom:4cqw;display:flex;justify-content:center;gap:8px;}
+  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(43,39,31,.22);transition:background .4s;}
+  .dots i.on{background:var(--ochre);}
+
+  /* 6 stack */
+  .k-card{position:absolute;left:14cqw;top:20cqw;width:72cqw;height:72cqw;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 24px rgba(43,39,31,.16);display:flex;align-items:center;justify-content:center;transition:transform .7s cubic-bezier(.3,.8,.3,1),opacity .7s ease;cursor:pointer;}
+  .k-card img{width:84%;height:84%;}
+  .k-card:focus-visible{outline:3px solid var(--olive);outline-offset:3px;}
+
+  .note{padding:0 0 64px;color:var(--ink-soft);font-size:14px;}
+  @media(max-width:767px){.wrap{padding:0 20px;}.grid{grid-template-columns:1fr;gap:44px;padding:40px 0 64px;}}
+  @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="eyebrow">Koosh Kothari · Website</p>
+    <h1 data-i18n="h1">Plate animation ideas.</h1>
+    <p class="lead" data-i18n="lead">Six ways to bring the four plates to life, for the hero or anywhere else on the site. Nothing here is final: tell us what you like, what you don't, and we mix.</p>
+    <div class="bar">
+      <button class="btn" id="pauseAll" aria-pressed="false"><span class="a">Pause all</span><span class="b" hidden>Play all</span></button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="en" aria-pressed="true">EN</button>
+        <button type="button" data-l="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <section class="demo">
+      <h2><span class="n">01</span><span data-i18n="d1.t">Vertical slider</span><span class="chip" data-i18n="live">Live on the site</span></h2>
+      <p data-i18n="d1.p">Plates glide upward one at a time. The one leaving and the one arriving stay faintly visible, so the movement feels continuous.</p>
+      <div class="stage" id="s1"><div class="v-mask"><div class="v-track">
+        <div><img src="img/hero-plate-d.webp" alt=""></div>
+        <div><img src="img/hero-plate-a.webp" alt="Mushrooms, cured ham and black truffle on a yellow sauce"></div>
+        <div><img src="img/hero-plate-b.webp" alt="Prawns, cucumber and red onion in an orange broth"></div>
+        <div><img src="img/hero-plate-c.webp" alt="Cucumber and herbs on a pale cream with green oil"></div>
+        <div><img src="img/hero-plate-d.webp" alt="Crisp golden pieces on a white sauce in a copper bowl"></div>
+        <div><img src="img/hero-plate-a.webp" alt=""></div>
+        <div><img src="img/hero-plate-b.webp" alt=""></div>
+      </div></div></div>
+      <p class="best" data-i18n="d1.b"><b>Feels:</b> calm, editorial.</p>
+    </section>
+
+    <section class="demo">
+      <h2><span class="n">02</span><span data-i18n="d2.t">Two-row marquee</span></h2>
+      <p data-i18n="d2.p">Two slow rows of plates drifting in opposite directions, like a passing service line.</p>
+      <div class="stage" id="s2">
+        <div class="m-row r1"><img src="img/hero-plate-a.webp" alt=""><img src="img/hero-plate-b.webp" alt=""><img src="img/hero-plate-c.webp" alt=""><img src="img/hero-plate-d.webp" alt=""><img src="img/hero-plate-a.webp" alt=""><img src="img/hero-plate-b.webp" alt=""><img src="img/hero-plate-c.webp" alt=""><img src="img/hero-plate-d.webp" alt=""></div>
+        <div class="m-row r2"><img src="img/hero-plate-c.webp" alt=""><img src="img/hero-plate-d.webp" alt=""><img src="img/hero-plate-a.webp" alt=""><img src="img/hero-plate-b.webp" alt=""><img src="img/hero-plate-c.webp" alt=""><img src="img/hero-plate-d.webp" alt=""><img src="img/hero-plate-a.webp" alt=""><img src="img/hero-plate-b.webp" alt=""></div>
+      </div>
+      <p class="best" data-i18n="d2.b"><b>Feels:</b> rhythmic, shows many dishes at once.</p>
+    </section>
+
+    <section class="demo">
+      <h2><span class="n">03</span><span data-i18n="d3.t">Orbit</span></h2>
+      <p data-i18n="d3.p">The four plates circle a point, always staying upright, like a table being turned.</p>
+      <div class="stage" id="s3">
+        <div class="o-ring">
+          <div class="o-arm" style="--a:0deg"><div class="o-hold" style="--a:0deg"><img src="img/hero-plate-a.webp" alt=""></div></div>
+          <div class="o-arm" style="--a:90deg"><div class="o-hold" style="--a:90deg"><img src="img/hero-plate-b.webp" alt=""></div></div>
+          <div class="o-arm" style="--a:180deg"><div class="o-hold" style="--a:180deg"><img src="img/hero-plate-c.webp" alt=""></div></div>
+          <div class="o-arm" style="--a:270deg"><div class="o-hold" style="--a:270deg"><img src="img/hero-plate-d.webp" alt=""></div></div>
+        </div>
+        <span class="o-dot"></span>
+      </div>
+      <p class="best" data-i18n="d3.b"><b>Feels:</b> playful, memorable. Good with a name or logo in the centre.</p>
+    </section>
+
+    <section class="demo">
+      <h2><span class="n">04</span><span data-i18n="d4.t">Float and follow</span></h2>
+      <p data-i18n="d4.p">Plates hover and bob gently. Move your cursor over the stage and they shift at different depths.</p>
+      <div class="stage" id="s4">
+        <div class="f-item" data-d="26" style="left:4cqw;top:6cqw"><img src="img/hero-plate-a.webp" alt="" style="width:42cqw;height:42cqw"></div>
+        <div class="f-item" data-d="-18" style="left:50cqw;top:3cqw"><img src="img/hero-plate-b.webp" alt="" style="width:46cqw;height:46cqw"></div>
+        <div class="f-item" data-d="-34" style="left:0;top:50cqw"><img src="img/hero-plate-c.webp" alt="" style="width:48cqw;height:48cqw"></div>
+        <div class="f-item" data-d="20" style="left:52cqw;top:54cqw"><img src="img/hero-plate-d.webp" alt="" style="width:40cqw;height:40cqw"></div>
+      </div>
+      <p class="best" data-i18n="d4.b"><b>Feels:</b> alive, interactive. On phones it just floats.</p>
+    </section>
+
+    <section class="demo">
+      <h2><span class="n">05</span><span data-i18n="d5.t">Turntable</span></h2>
+      <p data-i18n="d5.p">One big plate at a time. Each one spins out and the next spins in, like plates turning on a pass.</p>
+      <div class="stage" id="s5">
+        <div class="s-plate on"><img src="img/hero-plate-a.webp" alt=""></div>
+        <div class="s-plate"><img src="img/hero-plate-b.webp" alt=""></div>
+        <div class="s-plate"><img src="img/hero-plate-c.webp" alt=""></div>
+        <div class="s-plate"><img src="img/hero-plate-d.webp" alt=""></div>
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+      <p class="best" data-i18n="d5.b"><b>Feels:</b> focused, every dish gets its moment.</p>
+    </section>
+
+    <section class="demo">
+      <h2><span class="n">06</span><span data-i18n="d6.t">Card stack</span></h2>
+      <p data-i18n="d6.p">Plates on cards. The top card flies off and slides to the back. Click or tap the stack to deal the next one.</p>
+      <div class="stage" id="s6">
+        <button class="k-card" type="button" aria-label="Next plate"><img src="img/hero-plate-a.webp" alt=""></button>
+        <button class="k-card" type="button" aria-label="Next plate" tabindex="-1"><img src="img/hero-plate-b.webp" alt=""></button>
+        <button class="k-card" type="button" aria-label="Next plate" tabindex="-1"><img src="img/hero-plate-c.webp" alt=""></button>
+        <button class="k-card" type="button" aria-label="Next plate" tabindex="-1"><img src="img/hero-plate-d.webp" alt=""></button>
+      </div>
+      <p class="best" data-i18n="d6.b"><b>Feels:</b> tactile, like a menu deck.</p>
+    </section>
+
+  </div>
+  <p class="note" data-i18n="note">The first plate image is smaller in the original file, so it looks slightly softer when shown large. A bigger original would fix it.</p>
+</main>
+
+<script>
+(function(){
+  var ES={
+    'eyebrow':'Koosh Kothari · Sitio web','h1':'Ideas de animación con los platos.',
+    'lead':'Seis maneras de dar vida a los cuatro platos, para el hero o cualquier otra parte del sitio. Nada es definitivo: cuéntanos qué te gusta, qué no, y lo mezclamos.',
+    'live':'Ya está en el sitio',
+    'd1.t':'Slider vertical','d1.p':'Los platos suben uno a uno. El que se va y el que llega siguen apenas visibles, así el movimiento se siente continuo.','d1.b':'<b>Se siente:</b> calmado, editorial.',
+    'd2.t':'Marquesina de dos filas','d2.p':'Dos filas lentas de platos que avanzan en sentidos opuestos, como una línea de servicio pasando.','d2.b':'<b>Se siente:</b> rítmico, muestra muchos platos a la vez.',
+    'd3.t':'Órbita','d3.p':'Los cuatro platos giran alrededor de un punto, siempre derechos, como una mesa que gira.','d3.b':'<b>Se siente:</b> lúdico, memorable. Funciona bien con un nombre o logo en el centro.',
+    'd4.t':'Flotar y seguir','d4.p':'Los platos flotan y se balancean suavemente. Mueve el cursor sobre el recuadro y se desplazan a distintas profundidades.','d4.b':'<b>Se siente:</b> vivo, interactivo. En el móvil solo flota.',
+    'd5.t':'Plato giratorio','d5.p':'Un plato grande a la vez. Cada uno gira y sale, y el siguiente entra girando, como platos en el pase.','d5.b':'<b>Se siente:</b> enfocado, cada plato tiene su momento.',
+    'd6.t':'Pila de tarjetas','d6.p':'Platos sobre tarjetas. La de arriba sale volando y pasa al fondo. Haz clic o toca la pila para repartir la siguiente.','d6.b':'<b>Se siente:</b> táctil, como un mazo de cartas.',
+    'note':'La primera imagen de plato es más pequeña en el archivo original, así que se ve algo más suave cuando se muestra grande. Un original más grande lo resolvería.'
+  };
+  var els=[].slice.call(document.querySelectorAll('[data-i18n]'));
+  els.forEach(function(e){e._en=e.innerHTML;});
+  var pa=document.getElementById('pauseAll');
+  function setLang(l){
+    els.forEach(function(e){var k=e.getAttribute('data-i18n');e.innerHTML=(l==='es'&&ES[k])?ES[k]:e._en;});
+    document.documentElement.lang=l;
+    [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false');});
+    pa.querySelector('.a').textContent=l==='es'?'Pausar todo':'Pause all';
+    pa.querySelector('.b').textContent=l==='es'?'Reproducir todo':'Play all';
+    try{localStorage.setItem('kk-anim-lang',l);}catch(e){}
+  }
+  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'));});});
+  var l0='en';try{l0=localStorage.getItem('kk-anim-lang')||((navigator.language||'').slice(0,2)==='es'?'es':'en');}catch(e){}
+  setLang(l0);
+
+  var paused=false;
+  pa.addEventListener('click',function(){
+    paused=!paused;document.body.classList.toggle('paused',paused);
+    pa.setAttribute('aria-pressed',paused?'true':'false');
+    pa.querySelector('.a').hidden=paused;pa.querySelector('.b').hidden=!paused;
+  });
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 4 parallax
+  var s4=document.getElementById('s4'),items=[].slice.call(s4.querySelectorAll('.f-item'));
+  s4.addEventListener('pointermove',function(e){
+    if(reduce||paused)return;
+    var r=s4.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    items.forEach(function(it){var d=+it.getAttribute('data-d');it.style.transform='translate('+(x*d*-1)+'px,'+(y*d*-1)+'px)';});
+  });
+  s4.addEventListener('pointerleave',function(){items.forEach(function(it){it.style.transform='';});});
+
+  // 5 turntable
+  var sp=[].slice.call(document.querySelectorAll('#s5 .s-plate')),dots=[].slice.call(document.querySelectorAll('#s5 .dots i')),c5=0;
+  function next5(){
+    if(paused||reduce)return;
+    var cur=sp[c5];c5=(c5+1)%sp.length;var nx=sp[c5];
+    cur.classList.remove('on');cur.classList.add('out');nx.classList.add('on');
+    dots.forEach(function(d,i){d.classList.toggle('on',i===c5);});
+    setTimeout(function(){cur.classList.remove('out');},1300);
+  }
+  setInterval(next5,3400);
+
+  // 6 stack
+  var cards=[].slice.call(document.querySelectorAll('#s6 .k-card')),order=cards.slice(),busy=false;
+  var POS=[
+    'translate(0,0) scale(1) rotate(0deg)',
+    'translate(0,-7cqw) scale(.93) rotate(-2.5deg)',
+    'translate(0,-13cqw) scale(.86) rotate(2deg)',
+    'translate(0,-18cqw) scale(.8) rotate(-1.5deg)'
+  ];
+  var OP=[1,1,.9,.6];
+  function place(){order.forEach(function(c,i){c.style.transform=POS[i];c.style.opacity=OP[i];c.style.zIndex=10-i;c.tabIndex=i===0?0:-1;});}
+  function deal(){
+    if(busy)return;busy=true;
+    var top=order[0];
+    top.style.transform='translate(60cqw,4cqw) scale(1) rotate(14deg)';top.style.opacity=0;
+    order.slice(1).forEach(function(c,i){c.style.transform=POS[i];c.style.opacity=OP[i];c.style.zIndex=10-i;});
+    setTimeout(function(){
+      top.style.transition='none';
+      order=order.slice(1).concat([top]);
+      top.style.transform=POS[3];top.style.zIndex=10-3;
+      void top.offsetWidth;
+      top.style.transition='';top.style.opacity=OP[3];
+      order.forEach(function(c,i){c.tabIndex=i===0?0:-1;});
+      busy=false;
+    },720);
+  }
+  place();
+  cards.forEach(function(c){c.addEventListener('click',deal);});
+  setInterval(function(){if(!paused&&!reduce)deal();},3600);
+})();
+</script>
+</body>
+</html>
