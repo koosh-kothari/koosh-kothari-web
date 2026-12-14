@@ -17,6 +17,6 @@ Abrir `index.html` en el navegador, o en VS Code con la extensión Live Server. 
 - El formulario envía por Web3Forms (`https://api.web3forms.com/submit`) y los mensajes llegan a kookyrocks@gmail.com. La Access Key está en el `fetch` del formulario en `index.html`; es pública y se gestiona en web3forms.com con esa misma cuenta. Si el envío falla, la web muestra el mensaje listo para abrir en el correo o copiar.
 
 ## Pendiente antes de publicar
-- Añadir `<meta name="description">`, imagen Open Graph y favicon.
+- Añadir `<meta name="description">` e imagen Open Graph.
 - Revisar la traducción al español, nombres de platos, créditos de fotos y atribución de premios (Koosh o Nazka).
 - Más fotos de platos cenitales sin fondo para el slider del hero.
