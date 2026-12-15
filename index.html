@@ -132,6 +132,8 @@
   .services.solo{display:grid;grid-template-columns:1fr;margin-top:16px;}
   .service{display:flex;flex-direction:column;gap:12px;padding:26px 22px 30px;background:var(--paper);transition:transform .35s ease,box-shadow .35s ease;}
   .service h3{font-size:20px;font-weight:500;letter-spacing:-.01em;line-height:1.25;}
+  .svc-big .services{grid-auto-rows:auto 1fr;}
+  .svc-big .service{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:12px;align-content:start;}
   .service p{font-size:15.5px;line-height:1.55;color:var(--ink-soft);}
   .service:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(43,39,31,.08);}
   .service.feature{background:var(--olive-deep);display:grid;grid-template-columns:1fr 1fr;column-gap:48px;row-gap:14px;align-items:start;padding:36px 36px 40px;}
