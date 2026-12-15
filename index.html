@@ -161,6 +161,17 @@
   .tile:not(.static):hover img{transform:scale(1.03);}
   .tile.static{cursor:default;}
   .tile:focus-visible{outline:3px solid var(--olive);outline-offset:3px;}
+  .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  /* Tira de fotos (Servicios) */
+  .strip-wrap{position:relative;margin-top:16px;}
+  .strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px) / 3.4);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;}
+  .strip::-webkit-scrollbar{display:none;}
+  .strip .tile{margin:0;aspect-ratio:3/4;scroll-snap-align:start;}
+  .strip-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(246,241,230,.92);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:24px;line-height:1;cursor:pointer;transition:opacity .2s ease,background .15s ease;}
+  .strip-btn:hover{background:var(--paper);}
+  .strip-prev{left:12px;}
+  .strip-next{right:12px;}
+  .strip-btn[disabled]{opacity:0;pointer-events:none;}
   .lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--paper);}
   .lb::backdrop{background:rgba(30,27,21,.96);}
   .lb-inner{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:56px 72px 32px;}
@@ -223,11 +234,17 @@
   .menu-btn,.cta-bar,.quick{display:none;}
   @media(max-width:1023px){
     .wrap{padding:0 24px;}
+    .bar{gap:14px;}
+    nav ul{gap:12px;}
+    nav a{white-space:nowrap;letter-spacing:.06em;}
+    nav li:last-child a{padding:8px 12px;}
     .svc-title,.svc-head .services-intro{grid-column:1 / -1;}
     .svc-head .services-intro{margin-top:24px;}
     .services{grid-template-columns:1fr 1fr;}
+    .strip{grid-auto-columns:calc((100% - 16px) / 2.4);}
   }
   @media(max-width:767px){
+    .strip{grid-auto-columns:78%;}
     section{padding:64px 0;}
     .bar{flex-wrap:nowrap;gap:10px;padding-top:10px;padding-bottom:10px;min-height:60px;}
     .wordmark{order:1;margin-right:auto;font-size:18px;}
@@ -296,7 +313,11 @@
     .hero-cta .btn{width:100%;text-align:center;}
     .form .submit-row .btn{width:100%;}
   }
+  @media(hover:none){
+    .strip-btn{display:none;}
+  }
   @media(prefers-reduced-motion:reduce){
+    .strip{scroll-behavior:auto;}
     html{scroll-behavior:auto;}
     .p-track{animation:none;}
     .plates-toggle{display:none;}
@@ -311,7 +332,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="wordmark" href="#inicio">Koosh Kothari</a>
+    <a class="wordmark" href="#inicio">Chef Koosh Kothari</a>
     <nav aria-label="Main" id="site-nav">
       <ul>
         <li><a href="#story" data-i18n="nav.story">My story</a></li>
@@ -448,6 +469,33 @@
           <p data-i18n="svc.4.p">I help you describe your dishes, your producers and your philosophy in language that guests remember and your staff can repeat.</p>
         </article>
       </div>
+      </div>
+
+      <div class="strip-wrap">
+        <div class="strip" id="strip">
+          <button type="button" class="tile" data-full="img/slider-1.webp">
+            <img src="img/slider-1.webp" alt="Brussels sprouts on the stalk" data-i18n-alt="sl1.t" width="750" height="1000" loading="lazy" decoding="async">
+            <span class="cap" hidden data-i18n="sl1.t">Brussels sprouts on the stalk</span>
+          </button>
+          <button type="button" class="tile" data-full="img/slider-2.webp">
+            <img src="img/slider-2.webp" alt="Fresh vegetables, herbs and fruit" data-i18n-alt="sl2.t" width="750" height="1000" loading="lazy" decoding="async">
+            <span class="cap" hidden data-i18n="sl2.t">Fresh vegetables, herbs and fruit</span>
+          </button>
+          <button type="button" class="tile" data-full="img/slider-3.webp">
+            <img src="img/slider-3.webp" alt="Squash and beetroot" data-i18n-alt="sl3.t" width="750" height="1000" loading="lazy" decoding="async">
+            <span class="cap" hidden data-i18n="sl3.t">Squash and beetroot</span>
+          </button>
+          <button type="button" class="tile" data-full="img/slider-4.webp">
+            <img src="img/slider-4.webp" alt="Fish over a yellow sauce" data-i18n-alt="sl4.t" width="750" height="1000" loading="lazy" decoding="async">
+            <span class="cap" hidden data-i18n="sl4.t">Fish over a yellow sauce</span>
+          </button>
+          <button type="button" class="tile" data-full="img/slider-5.webp">
+            <img src="img/slider-5.webp" alt="A whole fish, ready to prepare" data-i18n-alt="sl5.t" width="750" height="1000" loading="lazy" decoding="async">
+            <span class="cap" hidden data-i18n="sl5.t">A whole fish, ready to prepare</span>
+          </button>
+        </div>
+        <button type="button" class="strip-btn strip-prev" id="strip-prev"><span aria-hidden="true">&#8249;</span><span class="vh" data-i18n="strip.prev">Previous photos</span></button>
+        <button type="button" class="strip-btn strip-next" id="strip-next"><span aria-hidden="true">&#8250;</span><span class="vh" data-i18n="strip.next">Next photos</span></button>
       </div>
 
       <div class="services solo">
@@ -663,6 +711,7 @@
       'd3.alt':'Langostinos, jamón curado en láminas, pepino y cebolla morada en un caldo anaranjado, con flores azules.','d3.t':'Lubina, gambas, kimchi',
       'd4.alt':'Pescado blanco con hierbas y pequeños trozos naranjas sobre una salsa roja intensa, en un cuenco con borde de acero.','d4.t':'Lubina, remolacha, kale',
       'd5.alt':'Una salsa verde de hierbas sobre un rollo suave con brotes verdes finos, en un plato esmaltado azul.','d5.t':'Rape tandoori, chutney verde',
+      'sl1.t':'Coles de Bruselas en su tallo','sl2.t':'Verduras, hierbas y frutas frescas','sl3.t':'Calabazas y remolachas','sl4.t':'Pescado sobre una salsa amarilla','sl5.t':'Un pescado entero, listo para preparar','strip.prev':'Fotos anteriores','strip.next':'Fotos siguientes',
       'd6.alt':'Pescado en láminas con uvas verdes y un crumble tostado en un cuenco gris.','d6.t':'Caballa, uvas, quinoa',
       'k1.alt':'Koosh emplatando con las dos manos sobre una encimera de acero.','k2.alt':'Koosh vertiendo salsa con una cuchara sobre un plato.','k3.alt':'Cortando pescado sellado sobre una tabla azul, junto a un plato con un colorido patrón de mosaico.',
       'rec.eyebrow':'Reconocimientos','rec.h2':'Guías y premios','rec.winner':'Ganador','rec.radishes':'4 rábanos',
@@ -807,14 +856,28 @@
 
     // Lightbox
     var lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap');
-    var tiles=[].slice.call(document.querySelectorAll('button.tile')),cur=0;
+    var allTiles=[].slice.call(document.querySelectorAll('button.tile')),tiles=allTiles,cur=0;
     function show(i){
       cur=(i+tiles.length)%tiles.length;
       var t=tiles[cur],im=t.querySelector('img');
       lbImg.src=t.getAttribute('data-full');lbImg.alt=im.alt;
-      lbCap.textContent=t.querySelector('.cap').textContent;
+      var cap=t.querySelector('.cap');lbCap.textContent=cap?cap.textContent:'';
     }
-    tiles.forEach(function(t,i){t.addEventListener('click',function(){show(i);lb.showModal();});});
+    allTiles.forEach(function(t){t.addEventListener('click',function(){
+      tiles=[].slice.call(t.parentElement.querySelectorAll('button.tile'));show(tiles.indexOf(t));lb.showModal();
+    });});
+
+    // Tira de fotos: flechas en desktop, deslizar en móvil
+    var strip=document.getElementById('strip'),sPrev=document.getElementById('strip-prev'),sNext=document.getElementById('strip-next');
+    function stripArrows(){
+      sPrev.disabled=strip.scrollLeft<=2;
+      sNext.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2;
+    }
+    sPrev.addEventListener('click',function(){strip.scrollBy({left:-strip.clientWidth*0.8});});
+    sNext.addEventListener('click',function(){strip.scrollBy({left:strip.clientWidth*0.8});});
+    strip.addEventListener('scroll',stripArrows,{passive:true});
+    window.addEventListener('resize',stripArrows);
+    stripArrows();
     document.getElementById('lb-close').addEventListener('click',function(){lb.close();});
     document.getElementById('lb-prev').addEventListener('click',function(){show(cur-1);});
     document.getElementById('lb-next').addEventListener('click',function(){show(cur+1);});
