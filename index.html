@@ -131,6 +131,25 @@
   .about + .about{margin-top:112px;}
   .portrait{margin:36px 0 0;max-width:360px;}
   .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;}
+  /* Cómo cocino: foto general que cambia al detalle al pasar el ratón */
+  .portrait.swap{position:relative;}
+  .portrait.swap img{height:auto;}
+  .portrait.swap img + img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .5s ease;}
+  .portrait.swap:hover img + img{opacity:1;}
+  /* Tablet táctil: las dos fotos lado a lado */
+  @media(min-width:768px) and (hover:none){
+    .portrait.swap{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .portrait.swap img{aspect-ratio:4/5;object-position:50% 50%;}
+    .portrait.swap img + img{position:static;height:auto;opacity:1;}
+  }
+  /* Mobile: foto general, texto y al final el detalle */
+  @media(max-width:767px){
+    .about.cook .head,.portrait.swap{display:contents;}
+    .about.cook .head h2{grid-column:1 / -1;order:0;}
+    .portrait.swap img{grid-column:1 / -1;order:1;margin-top:28px;aspect-ratio:4/5;object-position:50% 50%;}
+    .about.cook .body{order:2;}
+    .portrait.swap img + img{order:3;position:static;height:auto;opacity:1;}
+  }
 
   /* Services */
   .services-intro{margin-top:24px;font-size:18px;max-width:60ch;}
@@ -322,6 +341,7 @@
     .p-track{animation:none;}
     .plates-toggle{display:none;}
     .tile img{transition:none;}
+    .portrait.swap img + img{transition:none;}
     .service{transition:none;}
     .service:hover{transform:none;}
     .tile:not(.static):hover img{transform:none;}
@@ -428,8 +448,9 @@
     <div class="wrap about cook">
       <div class="head">
         <h2 data-i18n="phil.h2">How I cook</h2>
-        <figure class="portrait">
-          <img src="img/koosh-plating.jpg" alt="Koosh plating a dish with tweezers, leaning over two stoneware bowls." data-i18n-alt="phil.alt">
+        <figure class="portrait swap">
+          <img src="img/zoom-out.webp" alt="Koosh placing leaves with tweezers on slices of fish over a green sauce with swirls of orange oil." data-i18n-alt="phil.alt" width="1000" height="1250">
+          <img src="img/zoom-in.webp" alt="Close-up of the finished dish: slices of fish with purple leaves and small yellow flowers on a green sauce." data-i18n-alt="phil.alt2" width="1000" height="1250" loading="lazy">
         </figure>
       </div>
       <div class="body">
@@ -694,7 +715,7 @@
       'story.p2':'Me formé en Le Cordon Bleu de Lima y después trabajé en algunas de las cocinas más respetadas de la ciudad: Central, Kjolle, Mil en Cusco y Mérito. En esas cocinas aprendí precisión, paciencia y cuánto importa el equipo en cada plato. En el camino también aprendí cómo se construye un restaurante, trabajando en aperturas en Lima y Ciudad de México, y liderando el branding y la producción de un pop-up de delivery propio.',
       'story.p3':'Hoy soy jefe de cocina en Nazka, en Ámsterdam, donde la cocina peruana se encuentra con influencias indias y globales. El restaurante está reconocido por la Guía Michelin, Gault Millau y la We’re Smart Green Guide. Lo que aporto a otros restaurantes es lo que aprendí en este recorrido: un punto de vista claro, una cocina disciplinada y respeto por el origen de la comida.',
       'phil.h2':'Cómo cocino',
-      'phil.alt':'Koosh emplatando con pinzas, inclinado sobre dos cuencos de gres.',
+      'phil.alt':'Koosh colocando hojas con pinzas sobre láminas de pescado, en una salsa verde con espirales de aceite naranja.','phil.alt2':'Detalle del plato terminado: láminas de pescado con hojas moradas y pequeñas flores amarillas sobre una salsa verde.',
       'phil.p1':'Soy curioso por naturaleza. Respeto profundamente la tradición y no puedo evitar querer verla evolucionar. Un plato está en su mejor momento cuando honra su origen y aun así deja espacio para algo nuevo.',
       'phil.p2':'Mi inspiración empieza siempre en el producto y en las personas detrás de él: agricultores, pescadores y artesanos que hacen el trabajo duro mucho antes de que un plato llegue a la mesa. Me veo como un mensajero. Tengo el lujo de contar la historia de dónde viene cada plato, y mi trabajo es cocinarlo con la contención suficiente para que el ingrediente se siga escuchando.',
       'svc.eyebrow':'Servicios','svc.h2':'Cartas y cocinas con una identidad clara',
