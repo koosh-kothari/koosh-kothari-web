@@ -266,7 +266,9 @@
     .service{padding:24px 22px 28px;}
     .service.feature{display:flex;padding:28px 24px 32px;}
     .service.feature h3{font-size:25px;}
-    .collage{columns:2;}
+    .collage{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .collage .tile{margin:0;aspect-ratio:4/5 !important;}
+    .collage .tile:last-child:nth-child(odd){grid-column:1 / -1;aspect-ratio:3/2 !important;}
     .lb-inner{padding:64px 16px 24px;}
     .lb-prev{left:8px;top:auto;bottom:16px;transform:none;}
     .lb-next{right:8px;top:auto;bottom:16px;transform:none;}
