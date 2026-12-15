@@ -282,7 +282,7 @@
     nav li:last-child a{justify-content:center;border:1px solid var(--olive);min-height:52px;}
     .foot-top{gap:16px;}
     .quick{grid-template-columns:1fr 1fr;}
-    .quick .btn:first-child{grid-column:1 / -1;}
+    .quick .btn:first-child,.quick .btn:last-child{grid-column:1 / -1;}
     .cta-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px rgba(43,39,31,.08);transition:transform .25s ease;}
     .cta-bar.hide{transform:translateY(110%);}
     .cta-main{flex:1;text-align:center;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;}
@@ -612,11 +612,13 @@
           <a class="btn primary" data-mailto href="mailto:kookyrocks@gmail.com" data-i18n="ct.qmail">Email Koosh</a>
           <a class="btn" href="https://www.instagram.com/kooshkothari/" target="_blank" rel="noopener">Instagram</a>
           <a class="btn" href="https://www.linkedin.com/in/koosh-kothari/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="Koosh-Kothari-CV.pdf" target="_blank" rel="noopener" data-i18n="ct.qcv">Download CV</a>
         </div>
         <dl class="direct">
           <div><dt data-i18n="ct.email">Email</dt><dd id="mail">kookyrocks@gmail.com</dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/kooshkothari/" target="_blank" rel="noopener">@kooshkothari</a></dd></div>
           <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/koosh-kothari/" target="_blank" rel="noopener">koosh-kothari</a></dd></div>
+          <div><dt>CV</dt><dd><a href="Koosh-Kothari-CV.pdf" target="_blank" rel="noopener" data-i18n="ct.cvlink">Download PDF</a></dd></div>
         </dl>
       </div>
 
@@ -740,7 +742,7 @@
       'ct.p':'Escríbeme con tu restaurante, tus plazos y lo que necesitas. Te respondo en un par de días con una primera propuesta.',
       'ct.email':'Correo','ct.name':'Nombre','ct.message':'Mensaje','ct.prepare':'Enviar mensaje','ct.sent':'Mensaje enviado','ct.sentp':'Gracias por escribir. Te respondo en un par de días.','ct.ready':'Tu mensaje está listo',
       'ct.notsent':'Todavía no se ha enviado. Ábrelo en tu correo o cópialo y envíalo a <span id="mail-copy"></span>.',
-      'ct.open':'Abrir en mi correo','ct.copy':'Copiar mensaje',
+      'ct.open':'Abrir en mi correo','ct.copy':'Copiar mensaje','ct.qcv':'Descargar CV','ct.cvlink':'Descargar PDF',
       'foot.role':'Jefe de cocina','foot.rights':'Todos los derechos reservados.'
     };
     var DYN = {
